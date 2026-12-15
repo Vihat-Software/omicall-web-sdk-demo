@@ -16,6 +16,7 @@ export function V3RegisterOptions({ disabled }) {
     const [wssUri, setWssUri] = useField('options.v3.register.wssUri');
     const [audioCodecs, setAudioCodecs] = useField('options.v3.register.audioCodecs');
     const [iceTransportPolicy, setIceTransportPolicy] = useField('options.v3.register.iceTransportPolicy');
+    const [customHeaders, setCustomHeaders] = useField('options.v3.register.customHeaders');
     const [advancedJson, setAdvancedJson] = useField('options.v3.register.advancedJson');
 
     return (
@@ -73,6 +74,17 @@ export function V3RegisterOptions({ disabled }) {
                 value={audioCodecs}
                 onChange={setAudioCodecs}
                 disabled={disabled}
+            />
+
+            <TextAreaField
+                name='v3-customHeaders'
+                label='Custom headers (customHeaders)'
+                placeholder='{ "Device-Id": "abc" }'
+                value={customHeaders}
+                onChange={setCustomHeaders}
+                disabled={disabled}
+                rows={3}
+                hint='Record<string, string> sent with REGISTER. The SDK adds the X- prefix: { "Device-Id": "abc" } → X-Device-Id: abc.'
             />
 
             <TextAreaField

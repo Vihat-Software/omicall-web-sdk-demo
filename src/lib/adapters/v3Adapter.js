@@ -39,6 +39,16 @@ async function init(options) {
     return sdk.init(config);
 }
 
+/** Parses the "customHeaders" JSON textarea (Record<string, string>, per SdkRegisterConfigs) or returns undefined when empty. */
+function parseCustomHeaders(text) {
+    const headers = parseAdvancedJson(text);
+    const entries = Object.entries(headers);
+    if (!entries.length) return undefined;
+    const invalid = entries.find(([, value]) => typeof value !== 'string');
+    if (invalid) throw new Error(`customHeaders["${invalid[0]}"] must be a string (Record<string, string>)`);
+    return headers;
+}
+
 async function register({
     sipRealm,
     sipUser,
@@ -49,6 +59,7 @@ async function register({
     wssUri,
     audioCodecs,
     iceTransportPolicy,
+    customHeaders,
     advancedJson,
 }) {
     const sdk = getGlobal();
@@ -62,6 +73,7 @@ async function register({
         wssUri: wssUri || undefined,
         audioCodecs: audioCodecs?.length ? audioCodecs : undefined,
         iceTransportPolicy: iceTransportPolicy || undefined,
+        customHeaders: parseCustomHeaders(customHeaders),
         ...parseAdvancedJson(advancedJson),
     });
     return sdk.register(config);

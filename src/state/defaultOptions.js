@@ -45,6 +45,7 @@ export const defaultV3RegisterOptions = {
     wssUri: '',
     audioCodecs: [...V3_AUDIO_CODECS],
     iceTransportPolicy: 'all',
+    customHeaders: '',
     advancedJson: '',
 };
 

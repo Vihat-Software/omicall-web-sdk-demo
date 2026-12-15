@@ -6,7 +6,7 @@ const OPTIONS_TABS = ['init', 'register'];
 const DEFAULT_OPTIONS_TAB = OPTIONS_TABS[0];
 
 // Free-form JSON is too bulky for a URL; everything else under options.* is syncable.
-const EXCLUDED_OPTION_KEYS = new Set(['advancedJson']);
+const EXCLUDED_OPTION_KEYS = new Set(['advancedJson', 'customHeaders']);
 
 const DEFAULT_OPTIONS = createDefaultOptions();
 
