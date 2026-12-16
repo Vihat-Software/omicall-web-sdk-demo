@@ -17,7 +17,7 @@
         "@react-aria/ssr": "^3.10.1",
         "@react-aria/utils": "^3.34.1",
         "clsx": "^2.1.1",
-        "lucide-react": "^1.91.0",
+        "lucide-react": "^1.92.0",
         "react": "^19.3.1",
         "react-aria": "^3.54.0",
         "react-aria-components": "^1.23.0",
@@ -36,7 +36,7 @@
         "prettier-plugin-multiline-arrays": "^4.1.11",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.3",
+        "vite": "^8.4.4",
         "vite-plugin-singlefile": "^2.3.4"
     },
     "packageManager": "yarn@4.19.0"
