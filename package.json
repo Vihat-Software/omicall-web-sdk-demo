@@ -39,5 +39,5 @@
         "vite": "^8.4.5",
         "vite-plugin-singlefile": "^2.3.4"
     },
-    "packageManager": "yarn@4.19.0"
+    "packageManager": "bun@1.5.0"
 }

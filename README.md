@@ -50,15 +50,15 @@ URL values take precedence over `localStorage`.
 
 ## Development
 
-Requires Node.js and [Yarn 4](https://yarnpkg.com) (`packageManager: yarn@4.18.0`, via Corepack).
+Requires Node.js and [Bun](https://bun.sh) (`packageManager: bun@1.5.0`).
 
 ```bash
-yarn install
-yarn dev        # start the Vite dev server
-yarn build      # build a single-file app to dist/demo_v2.html
-yarn preview    # preview the production build
-yarn lint       # eslint --fix
-yarn format     # prettier --write
+bun install
+bun run dev        # start the Vite dev server
+bun run build      # build a single-file app to dist/demo_v2.html
+bun run preview    # preview the production build
+bun run lint       # eslint --fix
+bun run format     # prettier --write
 ```
 
 The build output `dist/demo_v2.html` is fully self-contained (JS/CSS inlined), so it can be opened directly via `file://` or dropped on any static host.
