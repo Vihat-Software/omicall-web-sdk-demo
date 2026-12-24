@@ -36,7 +36,7 @@
         "prettier-plugin-multiline-arrays": "^4.1.11",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.5",
+        "vite": "^8.4.6",
         "vite-plugin-singlefile": "^2.3.4"
     },
     "packageManager": "bun@1.5.0"
