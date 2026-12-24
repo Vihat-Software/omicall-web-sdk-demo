@@ -1,12 +1,17 @@
-import { V3_AUDIO_CODECS, V3_ICE_TRANSPORT_POLICIES } from '../../state/defaultOptions';
+import { V3_AUDIO_CODECS, V3_ICE_TRANSPORT_POLICIES, V3_WSS_PRESETS } from '../../state/defaultOptions';
 import { useField } from '../../state/hooks';
 import { CheckboxGroupField } from '../ui/CheckboxGroupField';
 import { NumberField } from '../ui/NumberField';
+import { PresetMenu } from '../ui/PresetMenu';
 import { SelectField } from '../ui/SelectField';
 import { SwitchField } from '../ui/SwitchField';
 import { TextAreaField } from '../ui/TextAreaField';
 import { TextInputField } from '../ui/TextInputField';
 
+const WSS_PRESET_GROUPS = V3_WSS_PRESETS.map(({ group, hosts }) => ({
+    group,
+    items: hosts.map((host) => ({ id: host, label: host })),
+}));
 const ICE_POLICY_ITEMS = V3_ICE_TRANSPORT_POLICIES.map((id) => ({ id, label: id }));
 
 export function V3RegisterOptions({ disabled }) {
@@ -56,6 +61,14 @@ export function V3RegisterOptions({ disabled }) {
                     value={wssUri}
                     onChange={setWssUri}
                     disabled={disabled}
+                    labelAction={
+                        <PresetMenu
+                            label='WSS endpoint presets'
+                            groups={WSS_PRESET_GROUPS}
+                            onSelect={(host) => setWssUri(`wss://${host}`)}
+                            disabled={disabled}
+                        />
+                    }
                 />
                 <SelectField
                     name='v3-iceTransportPolicy'

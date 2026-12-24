@@ -4,6 +4,18 @@ import { useDemoDispatch, useDemoState, logEntry } from '../state/hooks';
 
 import { getAdapter } from './adapters';
 
+/**
+ * Maps the SDK `register` event payload to our register status. v3 emits a connection-state string
+ * ('connecting' | 'connected' | 'busy' | 'disconnect' | 'offline'); v2 emits a boolean.
+ */
+function toRegisterStatus(status) {
+    if (typeof status === 'string') {
+        if (status === 'connecting') return 'registering';
+        return ['connected', 'online', 'busy'].includes(status) ? 'registered' : 'idle';
+    }
+    return status ? 'registered' : 'idle';
+}
+
 export function useSdkActions() {
     const state = useDemoState();
     const dispatch = useDemoDispatch();
@@ -19,17 +31,16 @@ export function useSdkActions() {
                 dispatch({ type: 'SET_STATUS', value: { scriptStatus: 'loaded' } });
                 log('info', `SDK script loaded (${state.sdkSource} ${adapter.getVersion?.() || state.sdkVersion})`);
 
-                adapter.onEvent('register', ({ status, desc }) => {
+                adapter.onEvent('register', ({ status, desc, name }) => {
+                    const next = toRegisterStatus(status);
                     dispatch({
                         type: 'SET_STATUS',
-                        value: {
-                            registerStatus: status ? 'registered' : 'idle',
-                            registerMessage: desc || '',
-                        },
+                        value: { registerStatus: next, registerMessage: desc || name || '' },
                     });
+                    if (next === 'idle') dispatch({ type: 'SET_BUSY', value: false });
                     log(
-                        status ? 'success' : 'warning',
-                        `register event: ${status ? 'registered' : 'unregistered'}${desc ? ` (${desc})` : ''}`,
+                        next === 'registered' ? 'success' : next === 'registering' ? 'info' : 'warning',
+                        `register event: ${typeof status === 'string' ? status : next}${desc ? ` (${desc})` : ''}`,
                     );
                 });
                 ['invite', 'accepted', 'ended', 'inviteRejected'].forEach((name) => {
@@ -61,12 +72,19 @@ export function useSdkActions() {
                 if (!result?.status) {
                     throw new Error(result?.message || result?.error || 'Register failed');
                 }
-                dispatch({
-                    type: 'SET_STATUS',
-                    value: { registerStatus: 'registered', registerMessage: result.message || '' },
-                });
-                log('success', `Registered as ${state.sipUser}@${state.sipRealm}`);
-                toast.success('Registered successfully');
+                // v3 resolves register() as soon as the request is accepted ("Registering"); the real outcome
+                // arrives via the `register` event, which drives registerStatus. Guest mode emits no such event.
+                const settledNow = state.sdkSource === 'v2' || state.options.v3.register.isGuest;
+                if (settledNow) {
+                    dispatch({
+                        type: 'SET_STATUS',
+                        value: { registerStatus: 'registered', registerMessage: result.message || '' },
+                    });
+                    log('success', `Registered as ${state.sipUser}@${state.sipRealm}`);
+                    toast.success('Registered successfully');
+                } else {
+                    log('info', `Register requested for ${state.sipUser}@${state.sipRealm}, waiting for SDK event…`);
+                }
             } catch (error) {
                 dispatch({ type: 'SET_STATUS', value: { registerStatus: 'error', registerMessage: error.message } });
                 log('error', `register failed: ${error.message || error}`);

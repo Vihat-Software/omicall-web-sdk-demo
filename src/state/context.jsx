@@ -12,9 +12,9 @@ function mergeOptions(base, overrides) {
         Object.entries(base).map(([version, groups]) => [
             version,
             Object.fromEntries(
-                Object.entries(groups).map(([group, values]) => [group, { ...values, ...overrides[version]?.[group] }])
+                Object.entries(groups).map(([group, values]) => [group, { ...values, ...overrides[version]?.[group] }]),
             ),
-        ])
+        ]),
     );
 }
 
@@ -71,7 +71,7 @@ function reducer(state, action) {
         case 'SET_BUSY':
             return { ...state, busy: action.value };
         case 'ADD_LOG':
-            return { ...state, logs: [action.entry, ...state.logs].slice(0, 100) };
+            return { ...state, logs: [action.entry, ...state.logs].slice(0, 300) };
         case 'CLEAR_LOGS':
             return { ...state, logs: [] };
         case 'RESET_OPTIONS':

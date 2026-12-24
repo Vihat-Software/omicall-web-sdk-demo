@@ -1,18 +1,33 @@
 import { Input, Label } from '@heroui/react';
 
-export function TextInputField({ name, label, value, onChange, placeholder, type = 'text', required, disabled, hint, onEnter }) {
+export function TextInputField({
+    name,
+    label,
+    value,
+    onChange,
+    placeholder,
+    type = 'text',
+    required,
+    disabled,
+    hint,
+    onEnter,
+    labelAction,
+}) {
     return (
         <div
             data-name='TextInputField'
             className='flex flex-col gap-1'
         >
             {label && (
-                <Label
-                    htmlFor={name}
-                    isRequired={required}
-                >
-                    {label}
-                </Label>
+                <div className='flex items-center justify-between gap-2'>
+                    <Label
+                        htmlFor={name}
+                        isRequired={required}
+                    >
+                        {label}
+                    </Label>
+                    {labelAction}
+                </div>
             )}
             <Input
                 id={name}

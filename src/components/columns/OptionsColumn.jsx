@@ -19,13 +19,14 @@ export function OptionsColumn() {
             name='OptionsColumn'
             title='SDK Options'
             description='Full init() & register() option surface'
+            contentClassName='overflow-hidden p-0'
         >
             <Tabs
                 selectedKey={tab}
                 onSelectionChange={(key) => setTab(String(key))}
-                className='w-full'
+                className='flex h-full min-h-0 w-full flex-col pt-4'
             >
-                <Tabs.ListContainer>
+                <Tabs.ListContainer className='mx-4'>
                     <Tabs.List aria-label='Option group'>
                         <Tabs.Tab id='init'>
                             init()
@@ -40,7 +41,7 @@ export function OptionsColumn() {
 
                 <Tabs.Panel
                     id='init'
-                    className='p-0'
+                    className='thin-scroll min-h-0 flex-1 overflow-y-auto p-4'
                 >
                     {initLocked && (
                         <p className='mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700'>
@@ -57,7 +58,7 @@ export function OptionsColumn() {
 
                 <Tabs.Panel
                     id='register'
-                    className='p-0'
+                    className='thin-scroll min-h-0 flex-1 overflow-y-auto p-4'
                 >
                     {registerLocked && (
                         <p className='mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700'>

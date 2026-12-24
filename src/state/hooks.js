@@ -27,6 +27,12 @@ export function useField(path) {
     );
 }
 
-export function logEntry(level, message) {
-    return { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, level, message, time: new Date() };
+export function logEntry(level, message, detail) {
+    return {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        level,
+        message,
+        detail,
+        time: new Date(),
+    };
 }

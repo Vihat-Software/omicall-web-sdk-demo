@@ -15,8 +15,8 @@ const OPTION_KEYS = Object.entries(DEFAULT_OPTIONS).flatMap(([version, groups]) 
     Object.entries(groups).flatMap(([group, defaults]) =>
         Object.keys(defaults)
             .filter((key) => !EXCLUDED_OPTION_KEYS.has(key))
-            .map((key) => ({ urlKey: `${version}.${group}.${key}`, version, group, key, fallback: defaults[key] }))
-    )
+            .map((key) => ({ urlKey: `${version}.${group}.${key}`, version, group, key, fallback: defaults[key] })),
+    ),
 );
 
 function parseOptionValue(raw, fallback) {

@@ -10,6 +10,13 @@ export const V3_LANGUAGES = ['vi', 'en', 'km'];
 export const V3_AUDIO_CODECS = ['opus', 'red', 'g711', 'pcma', 'pcmu', 'transport-cc', 'telephone-event'];
 export const V3_ICE_TRANSPORT_POLICIES = ['all', 'relay'];
 
+/** Shortcut WSS endpoints for the "Custom WSS URI" field. Add more groups/hosts here. */
+export const V3_WSS_PRESETS = [
+    { group: 'omicrm prod', hosts: ['sig.omicrm.io', 'sig.omicrm.com'] },
+    { group: 'omicrm dev', hosts: ['sig-test.omicrm.com'] },
+    { group: 'omicx', hosts: ['sgn-01-sig-webrtc.omicx.one'] },
+];
+
 export const defaultV2InitOptions = {
     theme: 'default',
     debug: false,
