@@ -17,6 +17,7 @@ export function EventLogColumn() {
             actions={
                 <div className='flex gap-3 self-end'>
                     <button
+                        data-name='EventLogColumn.Clear'
                         type='button'
                         onClick={() => dispatch({ type: 'CLEAR_LOGS' })}
                         disabled={logs.length === 0}

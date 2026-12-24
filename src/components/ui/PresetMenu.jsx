@@ -7,6 +7,7 @@ export function PresetMenu({ groups, onSelect, disabled, label = 'Presets' }) {
     return (
         <Dropdown>
             <Dropdown.Trigger
+                data-name='PresetMenu'
                 aria-label={label}
                 isIconOnly
                 size='sm'

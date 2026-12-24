@@ -16,10 +16,18 @@ export function EventLogPanel({ logs }) {
             data-name='EventLogPanel'
             className='thin-scroll flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto rounded-lg bg-slate-900/95 p-3 font-mono text-xs text-slate-200'
         >
-            {logs.length === 0 && <p className='text-slate-500'>No events yet — init the SDK to get started.</p>}
+            {logs.length === 0 && (
+                <p
+                    data-name='EventLogPanel.Empty'
+                    className='text-slate-500'
+                >
+                    No events yet — init the SDK to get started.
+                </p>
+            )}
             {logs.map((entry) => (
                 <div
                     key={entry.id}
+                    data-name='EventLogPanel.Entry'
                     className='flex items-start gap-2'
                 >
                     <span

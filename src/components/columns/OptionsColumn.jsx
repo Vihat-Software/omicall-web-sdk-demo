@@ -41,10 +41,14 @@ export function OptionsColumn() {
 
                 <Tabs.Panel
                     id='init'
+                    data-name='OptionsColumn.InitPanel'
                     className='thin-scroll min-h-0 flex-1 overflow-y-auto p-4'
                 >
                     {initLocked && (
-                        <p className='mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700'>
+                        <p
+                            data-name='OptionsColumn.InitLockedNotice'
+                            className='mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700'
+                        >
                             SDK already initialized — Unregister &amp; reload the page (or switch SDK source) to change
                             init options.
                         </p>
@@ -58,10 +62,14 @@ export function OptionsColumn() {
 
                 <Tabs.Panel
                     id='register'
+                    data-name='OptionsColumn.RegisterPanel'
                     className='thin-scroll min-h-0 flex-1 overflow-y-auto p-4'
                 >
                     {registerLocked && (
-                        <p className='mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700'>
+                        <p
+                            data-name='OptionsColumn.RegisterLockedNotice'
+                            className='mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700'
+                        >
                             Unregister to change register options.
                         </p>
                     )}

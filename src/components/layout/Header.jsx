@@ -10,7 +10,7 @@ export function Header() {
             data-name='Header'
             className='flex flex-wrap items-center justify-between gap-3 px-6 pt-6'
         >
-            <div>
+            <div data-name='Header.Title'>
                 <h1 className='text-xl font-bold text-slate-800'>
                     OMICall SDK Demo <span className='text-sm font-medium text-slate-400'>v{version}</span>
                 </h1>

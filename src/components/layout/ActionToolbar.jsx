@@ -30,6 +30,7 @@ export function ActionToolbar() {
                 />
             ) : (
                 <ActionButton
+                    data-name='ActionToolbar.Init'
                     tone='brand'
                     onClick={actions.init}
                     isDisabled={!canInit}
@@ -53,6 +54,7 @@ export function ActionToolbar() {
                         icon={<CircleCheck size={14} />}
                     />
                     <ActionButton
+                        data-name='ActionToolbar.Unregister'
                         tone='danger'
                         onClick={actions.unregister}
                     >
@@ -61,6 +63,7 @@ export function ActionToolbar() {
                 </>
             ) : (
                 <ActionButton
+                    data-name='ActionToolbar.Register'
                     tone='success'
                     onClick={actions.register}
                     isDisabled={!canRegister}

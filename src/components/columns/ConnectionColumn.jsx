@@ -51,8 +51,14 @@ export function ConnectionColumn() {
             title='SDK & SIP User'
             description='Load target, and the identity to register with'
         >
-            <div className='flex flex-col gap-4'>
-                <div className='grid grid-cols-2 gap-3'>
+            <div
+                data-name='ConnectionColumn.Form'
+                className='flex flex-col gap-4'
+            >
+                <div
+                    data-name='ConnectionColumn.SdkTarget'
+                    className='grid grid-cols-2 gap-3'
+                >
                     <SelectField
                         name='sdkSource'
                         label='SDK source'
@@ -91,7 +97,10 @@ export function ConnectionColumn() {
                     </div>
                 </div>
 
-                <div className='grid grid-cols-3 gap-3'>
+                <div
+                    data-name='ConnectionColumn.SipIdentity'
+                    className='grid grid-cols-3 gap-3'
+                >
                     <TextInputField
                         name='sipRealm'
                         label='SIP Realm'

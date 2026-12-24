@@ -37,7 +37,10 @@ export function CallColumn() {
                 />
             }
         >
-            <div className='flex items-end gap-2'>
+            <div
+                data-name='CallColumn.Form'
+                className='flex items-end gap-2'
+            >
                 <div className='min-w-0 flex-1'>
                     <TextInputField
                         name='phoneNumber'
@@ -50,6 +53,7 @@ export function CallColumn() {
                     />
                 </div>
                 <ActionButton
+                    data-name='CallColumn.AudioCall'
                     tone='info'
                     onClick={() => actions.makeCall()}
                     isDisabled={!canCall}
@@ -60,6 +64,7 @@ export function CallColumn() {
                 </ActionButton>
                 {!isV2 && (
                     <ActionButton
+                        data-name='CallColumn.VideoCall'
                         tone='success'
                         onClick={() => actions.makeCall({ isVideo: true })}
                         isDisabled={!canVideo}
@@ -71,6 +76,7 @@ export function CallColumn() {
                 )}
                 {isV2 && (
                     <ActionButton
+                        data-name='CallColumn.ToggleBusy'
                         tone={busy ? 'success' : 'warning'}
                         onClick={actions.toggleBusy}
                         isDisabled={!isRegistered}
