@@ -5,11 +5,13 @@
  */
 const listeners = new Set();
 let installed = false;
+const KEEPALIVE = /^(ping|pong)$/i;
 
 function emit(direction, data) {
     if (!listeners.size || typeof data !== 'string') return;
     const raw = data.trim();
     if (!raw) return; // CRLF keep-alives
+    if (KEEPALIVE.test(raw)) return; // text PING/PONG keep-alives
     listeners.forEach((listener) => listener({ direction, raw }));
 }
 
