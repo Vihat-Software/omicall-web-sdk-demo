@@ -73,6 +73,15 @@ async function makeCall(remoteNumber) {
     return getGlobal().makeCall(remoteNumber);
 }
 
+/** v2 exposes `makeRemoteCall(phone, hotline)` (click2call API); it has no `using_server_dev` flag. */
+async function remoteCall(remoteNumber, { hotline } = {}) {
+    const sdk = getGlobal();
+    if (typeof sdk.makeRemoteCall !== 'function') throw new Error('This SDK v2 build has no makeRemoteCall.');
+    const result = await sdk.makeRemoteCall(remoteNumber, hotline);
+    if (!result || Object.keys(result).length === 0) throw new Error('Click2Call failed (see SDK console).');
+    return result;
+}
+
 function getVersion() {
     return getGlobal()?.version;
 }
@@ -90,5 +99,6 @@ export const v2Adapter = {
     isBusy,
     setBusy,
     makeCall,
+    remoteCall,
     getVersion,
 };

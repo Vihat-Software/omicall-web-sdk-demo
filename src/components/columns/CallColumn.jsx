@@ -1,4 +1,6 @@
-import { Circle, Phone, Video } from 'lucide-react';
+import { useState } from 'react';
+
+import { Circle, Phone, PhoneIncoming, Video } from 'lucide-react';
 
 import { canVideoCall } from '../../lib/callUtils';
 import { useSdkActions } from '../../lib/useSdkActions';
@@ -6,6 +8,7 @@ import { useDemoDispatch, useDemoState } from '../../state/hooks';
 import { ActionButton } from '../ui/ActionButton';
 import { SectionCard } from '../ui/SectionCard';
 import { StatusChip } from '../ui/StatusChip';
+import { SwitchField } from '../ui/SwitchField';
 import { TextInputField } from '../ui/TextInputField';
 
 export function CallColumn() {
@@ -14,9 +17,13 @@ export function CallColumn() {
     const actions = useSdkActions();
     const { sdkSource, phoneNumber, registerStatus, busy } = state;
 
+    const [hotline, setHotline] = useState('');
+    const [pbxDev, setPbxDev] = useState(false);
+
     const isRegistered = registerStatus === 'registered';
     const isV2 = sdkSource === 'v2';
     const canCall = isRegistered && !!phoneNumber.trim();
+    const canClick2Call = canCall && !!hotline.trim();
     const canVideo = canCall && canVideoCall(phoneNumber);
 
     return (
@@ -84,6 +91,44 @@ export function CallColumn() {
                         {busy ? 'Set available' : 'Set busy'}
                     </ActionButton>
                 )}
+            </div>
+            <div
+                data-name='CallColumn.Click2Call'
+                className='mt-3 flex items-end gap-2'
+            >
+                <div className='min-w-0 flex-1'>
+                    <TextInputField
+                        name='hotline'
+                        label='Hotline'
+                        value={hotline}
+                        onChange={setHotline}
+                        placeholder='Hotline number for Click2Call'
+                        disabled={!isRegistered}
+                    />
+                </div>
+                <ActionButton
+                    data-name='CallColumn.Click2CallButton'
+                    tone='brand'
+                    onClick={() => actions.click2Call({ hotline: hotline.trim(), usingServerDev: pbxDev })}
+                    isDisabled={!canClick2Call}
+                    className='items-center gap-1.5'
+                >
+                    <PhoneIncoming size={16} />
+                    Click2Call
+                </ActionButton>
+            </div>
+            <div data-name='CallColumn.Click2CallOptions'>
+                <SwitchField
+                    label='Pbx DEV'
+                    description={
+                        isV2
+                            ? 'Not supported by SDK v2 (makeRemoteCall has no using_server_dev)'
+                            : 'Sends using_server_dev to remoteCall'
+                    }
+                    isSelected={pbxDev && !isV2}
+                    onChange={setPbxDev}
+                    isDisabled={isV2}
+                />
             </div>
         </SectionCard>
     );

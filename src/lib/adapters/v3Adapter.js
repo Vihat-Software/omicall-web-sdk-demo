@@ -105,6 +105,16 @@ async function makeCall(remoteNumber, { isVideo } = {}) {
     return getGlobal().makeCall(remoteNumber, isVideo ? { isVideo: true } : undefined);
 }
 
+/** `remoteCall(phone, hotline, using_server_dev)`: SDK calls the BE, which pushes an inbound call to the current extension. */
+async function remoteCall(remoteNumber, { hotline, usingServerDev } = {}) {
+    const sdk = getGlobal();
+    if (typeof sdk.remoteCall !== 'function') throw new Error('This SDK build has no remoteCall.');
+    const result = await sdk.remoteCall(remoteNumber, hotline, !!usingServerDev);
+    if (result instanceof Error) throw result;
+    if (result === false) throw new Error('Click2Call request was not successful.');
+    return result;
+}
+
 function getVersion() {
     return getGlobal()?.version;
 }
@@ -121,5 +131,6 @@ export const v3Adapter = {
     offEvent,
     setBusy,
     makeCall,
+    remoteCall,
     getVersion,
 };

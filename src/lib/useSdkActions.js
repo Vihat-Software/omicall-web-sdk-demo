@@ -129,5 +129,19 @@ export function useSdkActions() {
                 toast.danger(error.message || 'Failed to place call');
             }
         },
+
+        async click2Call({ hotline, usingServerDev = false } = {}) {
+            try {
+                await adapter.remoteCall(state.phoneNumber, { hotline, usingServerDev });
+                log(
+                    'info',
+                    `Click2Call ${state.phoneNumber} via hotline ${hotline}${usingServerDev ? ' (Pbx DEV)' : ''}: inbound call requested`,
+                );
+                toast.success('Click2Call requested');
+            } catch (error) {
+                log('error', `click2Call failed: ${error.message || error}`);
+                toast.danger(error.message || 'Failed to request Click2Call');
+            }
+        },
     };
 }
