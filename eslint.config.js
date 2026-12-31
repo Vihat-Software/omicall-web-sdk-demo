@@ -73,7 +73,9 @@ export default [
                         minProperties: 2, // objects with 3+ props must be multiline
                         consistent: true, // allow `{ a, b } || {}` style
                     },
-                    ObjectPattern: { multiline: true },
+                    // Prettier force-breaks destructuring patterns that contain a nested object pattern,
+                    // so `multiline: true` would fight it. Only require consistent brace newlines.
+                    ObjectPattern: { consistent: true },
                 },
             ],
         },
